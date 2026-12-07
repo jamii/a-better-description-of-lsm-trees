@@ -1,0 +1,8 @@
+name = "lsm"
+defaultTargets = ["Lsm"]
+
+[leanOptions]
+linter.unusedSimpArgs = false
+
+[[lean_lib]]
+name = "Lsm"
