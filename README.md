@@ -64,6 +64,20 @@ Other results:
 * In algorithm 3, levels never contain more than one run (`Clock.one_per_level`).
 * Algorithm 3 can also be described without using levels. After the Nth operation, for the largest i such that 2^i divides N, merge the oldest run with at most 2^i keys with all newer runs (`Clock.listState_eq`).
 
+## Generalization
+
+[General](Lsm/General.lean) generalizes algorithm 3. For each i such that F^i > K, every RF^(i-1) operations we take the oldest run with at most F^i keys and merge it with all newer runs. F >= 2 is the fanout. 1 <= R <= F is the number of runs per level. K >= 1 is the size of level 0.
+
+|   | Upper bound |   |
+|---|---|---|
+| Read (runs) | R (K + log_F(n_last / K)) | `General.last_full_merge`, `General.reads_le` |
+| Read (keys) | RK + (1 + R log_F(n_last / K)) log_2(R max(K, n_last)) | `General.lookupCost_last_full_merge` |
+| Write | (1 + F/R) (1 + log_F(2n / K)) | `General.write_amp_le` |
+| Space | n_last + R max(K, n_last) | `General.last_full_merge` |
+| Lag | R max(K, n_last) | `General.lag_last_full_merge`, `General.mvcc_lag` |
+
+Logs are rounded up, and are at least 0. Write only counts entries written by merges. These bounds are not proved to be tight.
+
 ## Mvcc
 
 All of the upper bounds, except for lag (see below), are proved for any `Workload`, which includes mvcc workloads ([Mvcc](Lsm/Mvcc.lean)). For mvcc, n is the number of rows needed to represent the version history.
