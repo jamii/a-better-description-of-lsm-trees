@@ -1,4 +1,4 @@
-# a-better-understanding-of-lsm-trees
+# a-better-description-of-lsm-trees
 
 Lean implementations of four lsm trees, with proofs of their asymptotics.
 
